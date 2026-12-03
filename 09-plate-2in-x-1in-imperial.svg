@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DXFPrep fixture 09
+  Scene: a 2in x 1in imperial plate with a 0.5in-diameter hole. Root width/height are already physical inches.
+  96 vs 72 DPI must NOT rescale this file.
+  Correct preview: 50.800 x 25.400 mm, or 2.000 x 1.000 in. Hole diameter 12.700 mm (0.500 in).
+  If inch coordinates are written into a millimetre CAM session (or the other way around), the part is off by exactly 25.4 times.
+  If the implementation converts 2in to 192 CSS px and then applies 72 DPI, it will wrongly read 67.733 x 33.867 mm.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="2in"
+     height="1in"
+     viewBox="0 0 2 1">
+  <title>2in x 1in plate with a 0.5in hole (physical inch units)</title>
+  <desc>Imperial workshop plate. Root units are inches. Stroke width 0.008in is about 0.20mm, for on-screen visibility only.</desc>
+  <style>
+    .cut { fill: none; stroke: #111111; stroke-width: 0.008; }
+  </style>
+  <rect class="cut" x="0" y="0" width="2" height="1"/>
+  <circle class="cut" cx="1" cy="0.5" r="0.25"/>
+</svg>

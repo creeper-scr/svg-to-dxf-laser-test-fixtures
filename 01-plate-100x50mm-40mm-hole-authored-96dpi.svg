@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DXFPrep fixture 01
+  Scene: 100mm x 50mm mounting plate with a 40mm-diameter hole, placed on a 120mm x 70mm page with 10mm blank margin.
+  Authored at CSS 96 px/in (browser default). viewBox user units are millimetres.
+  The margin is empty canvas, not a cut path. Correct preview measures the ARTWORK box (the plate), not the page.
+  At 96 DPI: artwork 100.000 x 50.000 mm, hole diameter 40.000 mm. Page is 120.000 x 70.000 mm if measured by mistake.
+  At 72 DPI: artwork 133.333 x 66.667 mm, hole diameter 53.333 mm. Wrong page reading: 160.000 x 93.333 mm.
+  Custom real width 100 mm (lock to artwork): 100.000 x 50.000 mm, hole 40.000 mm.
+  Wrong lock against the page (120 -> 100): plate would shrink to 83.333 x 41.667 mm.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="453.543307086614px"
+     height="264.566929133858px"
+     viewBox="0 0 120 70">
+  <title>100mm x 50mm plate with 40mm hole on a 120mm x 70mm page (authored at 96 CSS px/in)</title>
+  <desc>Only the plate rectangle and the hole are cut paths. The 10mm margin is blank page, not geometry.</desc>
+  <style>
+    .cut { fill: none; stroke: #111111; stroke-width: 0.25; }
+  </style>
+  <rect class="cut" x="10" y="10" width="100" height="50"/>
+  <circle class="cut" cx="60" cy="35" r="20"/>
+</svg>

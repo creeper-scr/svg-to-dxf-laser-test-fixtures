@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DXFPrep fixture 07
+  Scene: a clean 50mm closed square coupon. No gap, no overlapping edges, no dust, no text, no margin.
+  Authored at CSS 96 px/in. viewBox user units are millimetres. This is the "should cut as-is" control piece.
+  At 96 DPI: 50.000 x 50.000 mm.
+  At 72 DPI: 66.667 x 66.667 mm.
+  Custom real width 50 mm: 50.000 x 50.000 mm.
+  Quality check should be clean. R12 should be one closed POLYLINE (group 70 closed flag set), no SPLINE / LWPOLYLINE / ELLIPSE.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="188.976377952756px"
+     height="188.976377952756px"
+     viewBox="0 0 50 50">
+  <title>Clean 50mm square coupon, closed, no defects</title>
+  <desc>Control piece. If this one warns, the detector is too eager. If fixture 01 reports 120 x 70 mm while this reports 50 x 50 mm, the tool is measuring the page instead of the artwork.</desc>
+  <style>
+    .cut { fill: none; stroke: #111111; stroke-width: 0.25; }
+  </style>
+  <rect class="cut" x="0" y="0" width="50" height="50"/>
+</svg>

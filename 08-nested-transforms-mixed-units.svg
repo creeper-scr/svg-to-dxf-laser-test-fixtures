@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DXFPrep fixture 08
+  Scene: 80mm x 40mm alignment coupon whose features are placed with nested group transforms,
+  plus one feature whose inner viewBox is written in inches while the parent is in millimetres.
+  The root already has physical millimetre width/height. 96 vs 72 DPI must NOT rescale this file.
+  Correct preview at either DPI setting: 80.000 x 40.000 mm.
+  Features after transforms / nested viewports are applied:
+    - left hole:   center (16, 20) mm, diameter 12 mm
+    - right hole:  center (64, 20) mm, diameter 12 mm          (via translate)
+    - center slot: vertical 2mm x 8mm, centered at (40, 20)    (via translate + rotate 90)
+    - 5mm square:  from (2, 33) to (7, 38) mm                  (via translate + scale 5)
+    - 0.25in square: from (71.65, 31.65) to (78.00, 38.00) mm,
+      i.e. 6.350mm x 6.350mm, inset 2mm from the bottom-right
+      (nested svg is 6.35mm x 6.35mm in the parent, viewBox="0 0 0.25 0.25" in inches)
+  If parent transforms are dropped, the right hole, the slot orientation, and the 5mm square will be obviously wrong.
+  If the nested inch viewBox is dropped, the bottom-right square collapses to 0.25mm.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="80mm"
+     height="40mm"
+     viewBox="0 0 80 40">
+  <title>80mm x 40mm coupon with nested transforms and an inch viewBox inside a millimetre parent</title>
+  <desc>Root size is already physical millimetres. Do not apply a 72 DPI rescale on top of CSS pixel conversion.</desc>
+  <style>
+    .cut { fill: none; stroke: #111111; stroke-width: 0.25; }
+  </style>
+  <!-- Outer plate in viewBox user units (1 unit = 1 mm because width=80mm and viewBox width=80) -->
+  <rect class="cut" x="0" y="0" width="80" height="40"/>
+  <!-- Left reference hole, no transform -->
+  <circle class="cut" cx="16" cy="20" r="6"/>
+  <!-- Right hole, same size, positioned only by a parent translate -->
+  <g transform="translate(64, 20)">
+    <circle class="cut" cx="0" cy="0" r="6"/>
+  </g>
+  <!-- Horizontal 8x2 mm rect, rotated 90 degrees around the plate centre, becomes a vertical 2x8 mm slot -->
+  <g transform="translate(40, 20) rotate(90)">
+    <rect class="cut" x="-4" y="-1" width="8" height="2"/>
+  </g>
+  <!-- 1x1 square scaled by 5, then moved: a 5mm x 5mm square at (2, 33)–(7, 38).
+       Inner stroke is 0.05 so that after scale(5) it draws at 0.25 mm, matching the other strokes. -->
+  <g transform="translate(2, 33) scale(5)">
+    <rect x="0" y="0" width="1" height="1" fill="none" stroke="#111111" stroke-width="0.05"/>
+  </g>
+  <!-- 0.25in alignment square: parent placement is in millimetres (6.35mm = 0.25in),
+       inner viewBox is in inches. Inset 2mm from the bottom-right corner. -->
+  <svg x="71.65" y="31.65" width="6.35" height="6.35" viewBox="0 0 0.25 0.25">
+    <rect x="0" y="0" width="0.25" height="0.25" fill="none" stroke="#111111" stroke-width="0.008"/>
+  </svg>
+</svg>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DXFPrep fixture 04
+  Scene: 60mm x 40mm coupon whose bottom edge was exported twice, the way Illustrator leftovers often are:
+    (1) the closed rectangle already contains the bottom edge;
+    (2) an exact duplicate of that same edge;
+    (3) a second copy shifted 0.02mm inward (almost complete overlap, typical stacked-stroke residue).
+  Authored at CSS 96 px/in. viewBox user units are millimetres. In a browser the three strokes look like one line.
+  At 96 DPI: 60.000 x 40.000 mm.
+  At 72 DPI: 80.000 x 53.333 mm.
+  Preview should flag overlapping / duplicate cuts on the bottom edge. R12 must not silently drop the extras without a warning.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="226.771653543307px"
+     height="151.181102362205px"
+     viewBox="0 0 60 40">
+  <title>60mm x 40mm plate with a duplicated and a 0.02mm-offset overlapping bottom edge</title>
+  <desc>Three cut paths share the bottom of the plate. They are drawn in the same colour on purpose; the overlap is hard to see, which is the shop problem.</desc>
+  <style>
+    .cut { fill: none; stroke: #111111; stroke-width: 0.25; }
+  </style>
+  <rect class="cut" x="0" y="0" width="60" height="40"/>
+  <!-- Exact leftover copy of the bottom edge -->
+  <line class="cut" x1="0" y1="40" x2="60" y2="40"/>
+  <!-- Near-overlap, 0.02mm inside the plate -->
+  <line class="cut" x1="0" y1="39.98" x2="60" y2="39.98"/>
+</svg>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DXFPrep fixture 02
+  Scene: 90mm x 40mm hanging nameplate. 8mm corner arcs, a cubic-Bezier bowed bottom, and an elliptical hanging slot.
+  Authored at CSS 96 px/in. viewBox user units are millimetres.
+  At 96 DPI: 90.000 x 40.000 mm. Slot 10.000 x 5.000 mm.
+  At 72 DPI: 120.000 x 53.333 mm.
+  R12 export must be POLYLINE / VERTEX / SEQEND only. No SPLINE, no LWPOLYLINE, no ELLIPSE.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="340.157480314961px"
+     height="151.181102362205px"
+     viewBox="0 0 90 40">
+  <title>90mm x 40mm nameplate with corner arcs, Bezier bow, and elliptical hanging slot</title>
+  <desc>Shop hanging sign. Outer outline uses arc (A) and cubic Bezier (C) commands. The slot is an ellipse, which old CAM must not receive as an ELLIPSE entity.</desc>
+  <style>
+    .cut { fill: none; stroke: #111111; stroke-width: 0.25; }
+  </style>
+  <path class="cut" d="M 8,0
+           H 82
+           A 8,8 0 0 1 90,8
+           V 28
+           C 90,28 70,40 45,40
+           C 20,40 0,28 0,28
+           V 8
+           A 8,8 0 0 1 8,0
+           Z"/>
+  <ellipse class="cut" cx="45" cy="10" rx="5" ry="2.5"/>
+</svg>

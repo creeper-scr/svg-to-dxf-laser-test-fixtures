@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DXFPrep fixture 06
+  Scene: 80mm x 30mm bin label. The border is a real cut path; the lettering is still live &lt;text&gt;, not converted to outlines.
+  Authored at CSS 96 px/in. viewBox user units are millimetres. No external font file; font-family is generic sans-serif only.
+  At 96 DPI: 80.000 x 30.000 mm (the plate).
+  At 72 DPI: 106.667 x 40.000 mm.
+  The tool must warn that text is not outlined and will be missing from the DXF. It must not silently drop the letters.
+  The rectangular border should still convert.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="302.362204724409px"
+     height="113.385826771654px"
+     viewBox="0 0 80 30">
+  <title>80mm x 30mm bin label with live text not converted to paths</title>
+  <desc>Workshop bin plate. Lettering is intentionally still &lt;text&gt; so a converter that skips text will cut a blank plate.</desc>
+  <style>
+    .cut { fill: none; stroke: #111111; stroke-width: 0.25; }
+    .label { fill: #111111; stroke: none; font-family: sans-serif; font-weight: 700; text-anchor: middle; }
+  </style>
+  <rect class="cut" x="0" y="0" width="80" height="30"/>
+  <text class="label" x="40" y="16" font-size="9">BIN 12</text>
+  <text class="label" x="40" y="24" font-size="4" font-weight="400">SHELF A</text>
+</svg>

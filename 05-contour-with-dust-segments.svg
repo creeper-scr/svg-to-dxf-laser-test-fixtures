@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DXFPrep fixture 05
+  Scene: 50mm x 30mm closed plate with boolean / Image-Trace leftovers that are shorter than a typical laser kerf:
+    (1) a 0.05mm-tall, 0.02mm-wide inward dust nick on the top edge at x=20mm;
+    (2) a detached 0.08mm vertical fragment at (8, 10);
+    (3) a detached 0.04mm vertical fragment at (42, 18).
+  Authored at CSS 96 px/in. viewBox user units are millimetres. The nick is cut inward so the artwork box stays 50 x 30 mm.
+  At 96 DPI: 50.000 x 30.000 mm.
+  At 72 DPI: 66.667 x 40.000 mm. Short segments scale with the part (0.0667mm / 0.1067mm / 0.0533mm).
+  Preview should flag the nick and both dust fragments. They must not be silently discarded without a warning.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="188.976377952756px"
+     height="113.385826771654px"
+     viewBox="0 0 50 30">
+  <title>50mm x 30mm plate with a 0.05mm dust nick and two tiny leftover fragments</title>
+  <desc>The nick and fragments are almost invisible at 1:1. Zoom in near x=20 on the top edge, and around (8,10) and (42,18).</desc>
+  <style>
+    .cut { fill: none; stroke: #111111; stroke-width: 0.25; }
+  </style>
+  <path class="cut" d="M 0,0
+           L 20,0
+           L 20,0.05
+           L 20.02,0.05
+           L 20.02,0
+           L 50,0
+           L 50,30
+           L 0,30
+           Z"/>
+  <line class="cut" x1="8" y1="10" x2="8" y2="10.08"/>
+  <line class="cut" x1="42" y1="18" x2="42" y2="18.04"/>
+</svg>

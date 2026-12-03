@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DXFPrep fixture 01b
+  Scene: the same 100mm x 50mm plate with a 40mm hole, but authored as if the drawing used 72 px/in
+  (Illustrator / PDF point-system habit). No page margin; canvas equals artwork.
+  viewBox user units are millimetres.
+  At 72 DPI: 100.000 x 50.000 mm, hole diameter 40.000 mm.
+  At 96 DPI: 75.000 x 37.500 mm, hole diameter 30.000 mm  (the classic "imported 25% too small").
+  Custom real width 100 mm: 100.000 x 50.000 mm, hole 40.000 mm.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="283.464566929134px"
+     height="141.732283464567px"
+     viewBox="0 0 100 50">
+  <title>100mm x 50mm plate with 40mm hole (authored at 72 px/in)</title>
+  <desc>Same part as fixture 01, but width/height in px were written at 72 px per inch. Canvas equals artwork.</desc>
+  <style>
+    .cut { fill: none; stroke: #111111; stroke-width: 0.25; }
+  </style>
+  <rect class="cut" x="0" y="0" width="100" height="50"/>
+  <circle class="cut" cx="50" cy="25" r="20"/>
+</svg>

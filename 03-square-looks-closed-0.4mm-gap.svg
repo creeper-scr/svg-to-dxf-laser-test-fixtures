@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DXFPrep fixture 03
+  Scene: a 50mm square that looks closed at a glance, but the left edge stops 0.40mm short of the start point.
+  Authored at CSS 96 px/in. viewBox user units are millimetres. The path is intentionally NOT closed with Z.
+  Endpoints: (0, 0) and (0, 0.4). Gap = 0.40 mm.
+  At 96 DPI: artwork 50.000 x 50.000 mm (the gap does not shrink the bounding box).
+  At 72 DPI: 66.667 x 66.667 mm. Gap scales to 0.533 mm.
+  Preview should mark an open path and both endpoints. R12 POLYLINE must stay open (group 70 not closed).
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="188.976377952756px"
+     height="188.976377952756px"
+     viewBox="0 0 50 50">
+  <title>50mm square that looks closed but has a 0.40mm endpoint gap</title>
+  <desc>Do not add Z or snap the endpoints shut. The 0.40mm gap is the defect being tested.</desc>
+  <style>
+    .cut { fill: none; stroke: #111111; stroke-width: 0.25; }
+  </style>
+  <path class="cut" d="M 0,0 L 50,0 L 50,50 L 0,50 L 0,0.4"/>
+</svg>
